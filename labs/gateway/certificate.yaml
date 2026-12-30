@@ -1,0 +1,10 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: web, namespace: ckne}
+spec:
+  secretName: site-tls
+  dnsNames: [web.ckne.test]
+  issuerRef:
+    name: lab-ca
+    kind: Issuer
+    group: cert-manager.io
