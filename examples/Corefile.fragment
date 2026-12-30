@@ -1,0 +1,7 @@
+lab.test:53 {
+    errors
+    hosts {
+        192.0.2.15 printer.lab.test
+    }
+    cache 15
+}

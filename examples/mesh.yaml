@@ -1,0 +1,24 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: {name: web-mtls, namespace: ckne}
+spec:
+  selector:
+    matchLabels: {app: web}
+  mtls: {mode: STRICT}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: {name: web-reader, namespace: ckne}
+spec:
+  selector:
+    matchLabels: {app: web}
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals: ["cluster.local/ns/ckne/sa/reader"]
+    to:
+    - operation:
+        methods: ["GET"]
+        paths: ["/", "/ready"]
+        ports: ["8080"]

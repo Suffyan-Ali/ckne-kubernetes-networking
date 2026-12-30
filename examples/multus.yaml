@@ -1,0 +1,33 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata: {name: storage, namespace: ckne}
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "storage",
+      "type": "macvlan",
+      "master": "ens5",
+      "mode": "bridge",
+      "ipam": {
+        "type": "whereabouts",
+        "range": "192.0.2.0/24",
+        "range_start": "192.0.2.50",
+        "range_end": "192.0.2.69"
+      }
+    }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dual
+  namespace: ckne
+  annotations:
+    k8s.v1.cni.cncf.io/networks: storage@net1
+spec:
+  nodeSelector: {ckne-lab-link: storage}
+  automountServiceAccountToken: false
+  containers:
+  - name: inspect
+    image: busybox:1.37.0
+    command: ["sh", "-c", "sleep 3600"]

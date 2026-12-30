@@ -1,0 +1,37 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPClusterConfig
+metadata: {name: ckne-edge}
+spec:
+  nodeSelector:
+    matchLabels: {ckne-bgp: edge}
+  bgpInstances:
+  - name: lab-as
+    localASN: 65010
+    peers:
+    - name: lab-router
+      peerASN: 65020
+      peerAddress: 192.0.2.1
+      peerConfigRef: {name: ckne-peer}
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPPeerConfig
+metadata: {name: ckne-peer}
+spec:
+  families:
+  - afi: ipv4
+    safi: unicast
+    advertisements:
+      matchLabels: {export-set: ckne}
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPAdvertisement
+metadata:
+  name: ckne-vips
+  labels: {export-set: ckne}
+spec:
+  advertisements:
+  - advertisementType: Service
+    service:
+      addresses: [LoadBalancerIP]
+    selector:
+      matchLabels: {ckne-advertise: lab-only}
