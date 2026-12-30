@@ -1,0 +1,12 @@
+*.key
+*.crt
+*.pem
+*.p12
+*.kubeconfig
+.env
+*.pcap*
+__pycache__/
+.DS_Store
+.idea/
+.vscode/
+*.log
