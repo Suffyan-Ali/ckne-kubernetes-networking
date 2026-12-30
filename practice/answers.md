@@ -1,0 +1,20 @@
+# Worked answers and marking guide
+
+Give full credit when the evidence matches the target. Give partial credit for each correctly explained part. Keep a separate list of configurations you still need to run.
+
+1. **CNI.** Inspect `kubectl -n kube-system get ds cilium`, `helm get values cilium -n kube-system` and `kubectl get nodes -o yaml`. The primary CNI was deliberately disabled at creation. Nodes wait for functional networking. The deployment uses Kubernetes-assigned CIDRs. [Lesson 2](../notes/02-cni.md)
+2. **Capacity.** 26 − 22 = 4 additional prefix bits. There are 16 blocks, each with 64 total addresses. The last is `10.55.3.192/26`. Fourteen nodes fit with two blocks left. Check real reservations separately. [Lesson 3](../notes/03-ipam.md)
+3. **Pod traffic.** List Pod IPs and node names with `kubectl -n ckne get pods -o wide`. Request each IP on port 8080 from the same client. Match returned names. A SYN with no reply at one capture point cannot distinguish a lost request from a lost reply. [Lesson 4](../notes/04-linux.md)
+4. **Multus.** Use the NAD and `storage@net1` annotation. Verify parent link, shared allocation and interface route. Leave the existing default route in place. [Lesson 5](../notes/05-multus.md)
+5. **Port mapping.** Run `kubectl -n ckne expose deployment web --name=extra --port=9080 --target-port=8080`. Request `http://extra:9080/` from client. Verify the slice port and remove with `kubectl -n ckne delete svc extra`. [Lesson 7](../notes/07-services.md)
+6. **Readiness.** Remove one server's readiness file. Match the Pod name to a false ready condition while direct GET to its root still works. Restore the file and verify readiness. [Lesson 8](../notes/08-endpoints.md)
+7. **DNS.** The regular name gives the Service IP, while the headless name gives eligible addresses. Add a separate test block inside the Corefile and verify both the special and ordinary names. Remove the block. [Lesson 9](../notes/09-dns.md)
+8. **HTTP.** Use the correct controller, class, listener and route to Service port 80. Check Accepted and ResolvedRefs on the relevant parent. Look for 200 on the right name and a route miss on the wrong one. [Lesson 10](../notes/10-gateway.md)
+9. **Inference.** 480 ms versus 300 ms. Prefer the second by 180 ms if remaining costs match. Use an InferencePool and supported endpoint picker. Compare observed TTFT and queue time by replica. [Lesson 13](../notes/13-llm.md)
+10. **BGP.** Confirm node selection, peer family selection of the advertisement, then its Service label filter and LoadBalancer address. Inspect the router's installed route and test the actual application externally. [Lesson 14](../notes/14-bgp.md)
+11. **Egress.** Select namespace and role, a narrow partner range and a gateway with an assigned IP. Compare the reader with a visitor. Confirm the final source after any additional NAT at a controlled partner endpoint. [Lesson 15](../notes/15-egress.md)
+12. **Clusters.** The export name and namespace must match the Service. Check export, import and full DNS name. Then test a real request, remove local readiness, verify the remote identity in responses and restore. [Lesson 16](../notes/16-multicluster.md)
+13. **Policy.** Use the staged rules and run the checks in base, deny, allow and restored base modes. Include both transport protocols for DNS. Confirm the visitor denial is due to policy. [Lesson 18](../notes/18-policy.md)
+14. **Encryption.** Match listener, certificate SAN and SNI. Use an explicit test CA file with curl. Gateway termination alone leaves a separate backend leg. Confirm WireGuard mode, peer counters and cross-node traffic. [Lesson 20](../notes/20-tls.md)
+15. **Identity.** Require mTLS and an ALLOW rule for the reader identity, port, method and paths. A TLS alert before HTTP differs from a verified peer receiving HTTP 403. Check the actual principal in proxy logs. [Lesson 21](../notes/21-identity.md)
+16. **Incident.** Peak 10%, queue 2,020 ms. The visitor's denial belongs to another flow. Award three points each for rate, duration, correct attribution, a safe mitigation and meaningful verification. [Full solution](case-solution.md)

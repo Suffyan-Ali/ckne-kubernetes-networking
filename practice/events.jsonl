@@ -1,0 +1,5 @@
+{"utc":"10:05:03","type":"access","trace":"r41","caller":"reader","destination":"model-a:8000","status":200,"duration_ms":490,"flag":"-"}
+{"utc":"10:05:04","type":"flow","caller":"visitor","destination":"web:8080","verdict":"DROPPED","reason":"policy denied"}
+{"utc":"10:05:05","type":"flow","caller":"reader","destination":"model-b:8000","verdict":"FORWARDED"}
+{"utc":"10:05:07","type":"access","trace":"r42","caller":"reader","destination":"model-b:8000","status":504,"duration_ms":2000,"flag":"UT"}
+{"utc":"10:05:07","type":"application","trace":"r42","destination":"model-b:8000","state":"completed after proxy deadline"}

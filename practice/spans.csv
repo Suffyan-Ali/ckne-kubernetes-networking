@@ -1,0 +1,11 @@
+trace,span,start_ms,end_ms
+r41,gateway,0,490
+r41,handler,20,470
+r41,queue,25,90
+r41,prefill,90,420
+r41,first_token,420,455
+r42,gateway,0,2000
+r42,handler,22,2420
+r42,queue,26,2046
+r42,prefill,2046,2376
+r42,first_token,2376,2411
